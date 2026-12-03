@@ -79,12 +79,12 @@ RESUME:
 Return ONLY this JSON, no markdown:
 {{"basics":"...","strong_points":"...","potential_challenges":"...","compensation":"...","phone":"...","email":"..."}}"""
 
-    msg = client.messages.create(
+        msg = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=2000,
+        max_tokens=8000,
         messages=[{"role": "user", "content": prompt}]
     )
-    raw = msg.content[0].text.strip()
+    raw = "".join(block.text for block in msg.content if block.type == "text").strip()
     raw = re.sub(r'^```json\s*', '', raw)
     raw = re.sub(r'\s*```$', '', raw)
     return json.loads(raw)

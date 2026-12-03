@@ -79,7 +79,7 @@ RESUME:
 Return ONLY this JSON, no markdown:
 {{"basics":"...","strong_points":"...","potential_challenges":"...","compensation":"...","phone":"...","email":"..."}}"""
 
-        msg = client.messages.create(
+    msg = client.messages.create(
         model="claude-sonnet-5-5",
         max_tokens=8000,
         messages=[{"role": "user", "content": prompt}]
@@ -136,6 +136,7 @@ def find_notion_candidate(candidate_name):
     except Exception:
         pass
     return None, None
+
 def get_existing_notes(page):
     try:
         rt = page.get("properties", {}).get("Notes", {}).get("rich_text", [])

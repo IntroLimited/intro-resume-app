@@ -214,7 +214,7 @@ def parse_multipart(content_type, body):
         result['resume_bytes'] = item.file.read()
     return result
 
-class Handler(BaseHTTPRequestHandler):
+class handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(200)
         self.send_header('Access-Control-Allow-Origin', '*')
